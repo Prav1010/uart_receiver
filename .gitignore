@@ -1,0 +1,8 @@
+sim/waveforms/*
+!sim/waveforms/waveforms.vcd
+synth_isolated_test/
+*.jou
+*.pb
+*.wdb
+xsim.dir/
+.Xil/
