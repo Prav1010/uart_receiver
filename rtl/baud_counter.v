@@ -17,7 +17,6 @@ module baud_counter #(
 
     // Number of system clock cycles between each oversample tick
     localparam integer TICK_COUNT = CLK_FREQ_HZ / (BAUD_RATE * OVERSAMPLE);
-
     reg [31:0] count;
 
     always @(posedge clk or negedge rst_n) begin

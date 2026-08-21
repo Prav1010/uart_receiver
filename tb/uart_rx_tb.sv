@@ -26,10 +26,6 @@ module uart_rx_tb;
     // System clock: 50 MHz -> 20ns period
     always #10 clk = ~clk;
 
-    // DUT instantiation (parity fixed EVEN for this instance;
-    // odd-parity behavior is exercised via test_normal_with_parity's
-    // parity_is_even argument on the TX side matching what the DUT expects
-    // — see docs/uart_spec.md for the parity convention used)
     uart_rx #(
         .CLK_FREQ_HZ(CLK_FREQ_HZ),
         .BAUD_RATE(BAUD_RATE),
@@ -74,40 +70,53 @@ module uart_rx_tb;
         // Group 1: Normal reception, no parity
         // -----------------------------------------------------------
         parity_en = 1'b0;
+        #(BIT_PERIOD * 2);
         test_normal_no_parity(8'h55, "T1_Pattern_0x55");
+        #(BIT_PERIOD * 2);
         test_normal_no_parity(8'hAA, "T2_Pattern_0xAA");
+        #(BIT_PERIOD * 2);
         test_normal_no_parity(8'h00, "T3_AllZeros");
+        #(BIT_PERIOD * 2);
         test_normal_no_parity(8'hFF, "T4_AllOnes");
+        #(BIT_PERIOD * 2);
         test_normal_no_parity(8'h3C, "T5_RandomByte");
 
         // -----------------------------------------------------------
         // Group 2: Normal reception, with even parity
         // -----------------------------------------------------------
         parity_en = 1'b1;
+        #(BIT_PERIOD * 2);
         test_normal_with_parity(8'h55, 1'b1, "T6_EvenParity_0x55");
+        #(BIT_PERIOD * 2);
         test_normal_with_parity(8'hAA, 1'b1, "T7_EvenParity_0xAA");
+        #(BIT_PERIOD * 2);
         test_normal_with_parity(8'h0F, 1'b1, "T8_EvenParity_0x0F");
 
         // -----------------------------------------------------------
         // Group 3: Frame error (bad stop bit)
         // -----------------------------------------------------------
         parity_en = 1'b0;
-        test_frame_error(8'h77, "T9_FrameError_NoParity");
+        #(BIT_PERIOD * 2);
+        test_frame_error(8'h77, 1'b0, "T9_FrameError_NoParity");
 
         parity_en = 1'b1;
-        test_frame_error(8'h77, "T10_FrameError_WithParity");
+        #(BIT_PERIOD * 2);
+        test_frame_error(8'h77, 1'b1, "T10_FrameError_WithParity");
 
         // -----------------------------------------------------------
         // Group 4: Parity error (corrupted parity bit)
         // -----------------------------------------------------------
         parity_en = 1'b1;
+        #(BIT_PERIOD * 2);
         test_parity_error(8'h55, 1'b1, "T11_ParityError_0x55");
+        #(BIT_PERIOD * 2);
         test_parity_error(8'hFF, 1'b1, "T12_ParityError_0xFF");
 
         // -----------------------------------------------------------
         // Group 5: Back-to-back frames (no gap between transmissions)
         // -----------------------------------------------------------
         parity_en = 1'b0;
+        #(BIT_PERIOD * 2);
         test_normal_no_parity(8'h11, "T13_BackToBack_A");
         test_normal_no_parity(8'h22, "T14_BackToBack_B");
         test_normal_no_parity(8'h33, "T15_BackToBack_C");

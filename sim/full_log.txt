@@ -1,0 +1,72 @@
+=== Compiling RTL ===
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/Users/prave/uart_receiver/rtl/baud_counter.v" into library work
+INFO: [VRFC 10-311] analyzing module baud_counter
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/Users/prave/uart_receiver/rtl/sample_detector.v" into library work
+INFO: [VRFC 10-311] analyzing module sample_detector
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/Users/prave/uart_receiver/rtl/deserializer.v" into library work
+INFO: [VRFC 10-311] analyzing module deserializer
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/Users/prave/uart_receiver/rtl/uart_rx.v" into library work
+INFO: [VRFC 10-311] analyzing module uart_rx
+=== Compiling Testbench ===
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/Users/prave/uart_receiver/tb/uart_rx_tb.sv" into library work
+INFO: [VRFC 10-311] analyzing module uart_rx_tb
+=== Elaborating design ===
+Vivado Simulator 2018.1
+Copyright 1986-1999, 2001-2017 Xilinx, Inc. All Rights Reserved.
+Running: C:/Xilinx/Vivado/2018.1/bin/unwrapped/win64.o/xelab.exe uart_rx_tb -s uart_rx_tb_sim 
+Multi-threading is on. Using 14 slave threads.
+Starting static elaboration
+Completed static elaboration
+Starting simulation data flow analysis
+Completed simulation data flow analysis
+Time Resolution for simulation is 1ps
+Compiling module work.baud_counter_default
+Compiling module work.sample_detector_default
+Compiling module work.deserializer
+Compiling module work.uart_rx
+Compiling module work.uart_rx_tb
+Built simulation snapshot uart_rx_tb_sim
+
+****** Webtalk v2018.1 (64-bit)
+  **** SW Build 2188600 on Wed Apr  4 18:40:38 MDT 2018
+  **** IP Build 2185939 on Wed Apr  4 20:55:05 MDT 2018
+    ** Copyright 1986-2018 Xilinx, Inc. All Rights Reserved.
+
+source C:/Users/prave/uart_receiver/sim/waveforms/xsim.dir/uart_rx_tb_sim/webtalk/xsim_webtalk.tcl -notrace
+INFO: [Common 17-206] Exiting Webtalk at Fri Aug 21 18:09:17 2026...
+=== Running simulation ===
+
+****** xsim v2018.1 (64-bit)
+  **** SW Build 2188600 on Wed Apr  4 18:40:38 MDT 2018
+  **** IP Build 2185939 on Wed Apr  4 20:55:05 MDT 2018
+    ** Copyright 1986-2018 Xilinx, Inc. All Rights Reserved.
+
+source xsim.dir/uart_rx_tb_sim/xsim_script.tcl
+# xsim {uart_rx_tb_sim} -autoloadwcfg -runall
+Vivado Simulator 2018.1
+Time resolution is 1 ps
+run -all
+PASS: T1_Pattern_0x55 - rx_data=55
+PASS: T2_Pattern_0xAA - rx_data=aa
+PASS: T3_AllZeros - rx_data=00
+PASS: T4_AllOnes - rx_data=ff
+PASS: T5_RandomByte - rx_data=3c
+PASS: T6_EvenParity_0x55 - rx_data=55
+PASS: T7_EvenParity_0xAA - rx_data=aa
+PASS: T8_EvenParity_0x0F - rx_data=0f
+PASS: T9_FrameError_NoParity - frame_error correctly asserted
+PASS: T10_FrameError_WithParity - frame_error correctly asserted
+PASS: T11_ParityError_0x55 - parity_error correctly asserted
+PASS: T12_ParityError_0xFF - parity_error correctly asserted
+PASS: T13_BackToBack_A - rx_data=11
+PASS: T14_BackToBack_B - rx_data=22
+PASS: T15_BackToBack_C - rx_data=33
+----------------------------------------
+TESTS RUN: 15, ERRORS: 0
+RESULT: ALL TESTS PASSED
+----------------------------------------
+$finish called at time : 1581101179 ps : File "C:/Users/prave/uart_receiver/tb/uart_rx_tb.sv" Line 136
+exit
+INFO: [Common 17-206] Exiting xsim at Fri Aug 21 18:09:24 2026...
+=== Simulation complete ===
+Waveform saved as waveforms.vcd in sim/waveforms/
