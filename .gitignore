@@ -6,3 +6,4 @@ synth_isolated_test/
 *.wdb
 xsim.dir/
 .Xil/
+sim/full_log.txt
