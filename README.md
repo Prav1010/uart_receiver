@@ -63,6 +63,12 @@ Full diagram with all transition conditions: see `docs/state_machine.md`.
 
 Full test implementation: `tb/test_cases.sv`. Test sequencing: `tb/uart_rx_tb.sv`.
 
+## Example Waveform
+
+![UART RX waveform](docs/uart_rx_waveform.png)
+
+*Captured in Vivado's simulator: `tx_line` shows the start bit, 8 data bits, and stop bit sequence; `rx_data` correctly transitions from the previous frame's value (0x00) to the newly received byte (0x55) at the frame boundary.*
+
 ## How to Run
 
 ```bash
