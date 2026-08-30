@@ -20,7 +20,7 @@ uart_rx (top-level FSM)
 └── deserializer (shift register: builds parallel byte + captures parity bit)
 
 
-See `docs/state_machine.md` for the full FSM state diagram, `docs/timing_analysis.md` for cycle-by-cycle timing diagrams, and `docs/uart_spec.md` for the complete protocol breakdown.
+See `docs/state_machine.md`
 
 ## Port Description
 
@@ -79,23 +79,26 @@ cd sim
 This compiles the RTL and testbench, elaborates the design, and runs the simulation using Xilinx Vivado's simulator (`xvlog`, `xelab`, `xsim`). Waveforms are saved in `sim/waveforms/`.
 
 ## Repository Structure
+
+```
 uart_receiver/
 ├── rtl/
-│ ├── uart_rx.v # Top-level FSM
-│ ├── baud_counter.v # 16x oversample tick generator
-│ ├── deserializer.v # Shift register + parity capture
-│ └── sample_detector.v # Mid-bit sample point detection
+│   ├── uart_rx.v            # Top-level FSM
+│   ├── baud_counter.v       # 16x oversample tick generator
+│   ├── deserializer.v       # Shift register + parity capture
+│   └── sample_detector.v    # Mid-bit sample point detection
 ├── tb/
-│ ├── uart_rx_tb.sv # Main testbench
-│ ├── uart_tx_model.sv # Behavioral UART TX model (test stimulus)
-│ └── test_cases.sv # Structured test case tasks
+│   ├── uart_rx_tb.sv        # Main testbench
+│   ├── uart_tx_model.sv     # Behavioral UART TX model (test stimulus)
+│   └── test_cases.sv        # Structured test case tasks
 ├── sim/
-│ ├── run.sh
-│ └── waveforms/
+│   ├── run.sh
+│   └── waveforms/
 ├── docs/
-│ ├── uart_spec.md # Protocol breakdown
-│ ├── state_machine.md # FSM diagram + transition logic
-│ └── timing_analysis.md # Cycle-by-cycle timing diagrams
+│   ├── uart_spec.md         # Protocol breakdown
+│   ├── state_machine.md     # FSM diagram + transition logic
+│   └── timing_analysis.md   # Cycle-by-cycle timing diagrams
 ├── verify/
-│ └── formal_proof/ # (optional, advanced - not yet populated)
+│   └── formal_proof/        # (optional, advanced - not yet populated)
 └── README.md
+```
